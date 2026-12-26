@@ -6,18 +6,30 @@ import (
 	"go.laravel.com/routing"
 	"go.laravel.com/web"
 
-	"app/handlers/tasks"
+	"app/handlers/loans"
+	"app/handlers/proposalacceptances"
+	"app/handlers/proposalrejections"
+	"app/handlers/proposals"
 )
 
 func API(route *routing.Router, cfg *config.Config) {
 	route.Get("/version", version)
 
-	route.Resource("tasks", routing.Resource{
-		Index:   tasks.Index,
-		Store:   tasks.Store,
-		Show:    tasks.Show,
-		Update:  tasks.Update,
-		Destroy: tasks.Destroy,
+	route.Resource("proposals", routing.Resource{
+		Index:   proposals.Index,
+		Store:   proposals.Store,
+		Show:    proposals.Show,
+		Update:  proposals.Update,
+		Destroy: proposals.Destroy,
+	})
+	route.Post("/proposals/{proposal}/acceptance", proposalacceptances.Store)
+	route.Post("/proposals/{proposal}/rejection", proposalrejections.Store)
+
+	route.Resource("loans", routing.Resource{
+		Index:   loans.Index,
+		Show:    loans.Show,
+		Update:  loans.Update,
+		Destroy: loans.Destroy,
 	})
 }
 
