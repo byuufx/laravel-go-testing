@@ -1,0 +1,14 @@
+package factories
+
+import (
+	"go.laravel.com/factory"
+
+	"app/models"
+)
+
+var Task = factory.New(func(fake *factory.Faker) models.Task {
+	return models.Task{
+		Title:       fake.Sentence(),
+		Description: new(fake.Sentence()),
+	}
+})
